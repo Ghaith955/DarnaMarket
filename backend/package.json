@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "ts-node-dev --respawn src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "seed": "ts-node --transpile-only src/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test:payments": "ts-node --transpile-only scripts/payment-scenarios.ts"
   },
   "keywords": [],
   "author": "",

@@ -1,29 +1,76 @@
 @import "tailwindcss";
 
+/*
+  Darna Market — identité visuelle
+  Chaux (fond), encre (texte), bleu des portes de Sidi Bou Saïd (actions), safran (prix),
+  vert zellige (succès), brique (erreurs). Une seule famille, Readex Pro, pour le latin et l'arabe.
+  Motif unique : l'arche de porte, réservée à l'accueil et aux images produits.
+*/
+@theme {
+  --color-chaux: #F5F6F3;
+  --color-chaux-2: #ECEEE8;
+  --color-ink: #1B2430;
+  --color-ink-soft: #4A5563;
+  --color-ink-mute: #7B8592;
+  --color-line: #D9DDD5;
+  --color-bleu: #1D4F91;
+  --color-bleu-deep: #153A6B;
+  --color-bleu-wash: #E3ECF7;
+  --color-safran: #B9822A;
+  --color-safran-wash: #F6EBD6;
+  --color-zellige: #2F6B5B;
+  --color-zellige-wash: #DFEEE8;
+  --color-brique: #A33A2C;
+  --color-brique-wash: #F6E2DE;
+  --font-sans: 'Readex Pro', system-ui, sans-serif;
+  --radius-arch: 999px 999px 0.75rem 0.75rem;
+}
+
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', system-ui, sans-serif; }
-[dir='rtl'] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+body { font-family: var(--font-sans); background: var(--color-chaux); color: var(--color-ink); font-feature-settings: 'tnum' 1; }
+::selection { background: var(--color-bleu-wash); }
+:focus-visible { outline: 2px solid var(--color-bleu); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Note : les états (hover/focus/disabled) sont écrits en CSS classique pour survivre à la minification de production. */
-.input { @apply w-full border border-stone-300 rounded-lg px-3 py-2 bg-white; }
-.input:focus { @apply outline-none ring-2 ring-amber-500; }
+@layer components {
+/* Les états (hover/focus/disabled) sont écrits en CSS classique pour survivre à la minification. */
+.input { @apply w-full border border-line rounded-lg px-3 py-2 bg-white text-ink placeholder:text-ink-mute; }
+.input:focus { @apply outline-none border-bleu ring-2 ring-bleu-wash; }
+.input[aria-invalid='true'] { @apply border-brique; }
+.label { @apply block text-sm font-medium text-ink-soft mb-1; }
+.hint { @apply text-xs text-ink-mute mt-1; }
 
-.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium bg-amber-700 text-white transition cursor-pointer; }
-.btn:hover { @apply bg-amber-800; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium bg-bleu text-white transition-colors cursor-pointer; }
+.btn:hover { @apply bg-bleu-deep; }
 .btn:disabled { @apply opacity-50 cursor-not-allowed; }
-
-.btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium border border-stone-300 bg-white text-stone-700 transition cursor-pointer; }
-.btn-outline:hover { @apply bg-stone-100; }
-.btn-outline:disabled { @apply opacity-50; }
-
-.btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium bg-red-600 text-white transition cursor-pointer; }
-.btn-danger:hover { @apply bg-red-700; }
-.btn-danger:disabled { @apply opacity-50; }
-
+.btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium border border-line bg-white text-ink transition-colors cursor-pointer; }
+.btn-outline:hover { @apply border-ink-mute; }
+.btn-outline:disabled { @apply opacity-50 cursor-not-allowed; }
+.btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium border border-brique text-brique bg-white transition-colors cursor-pointer; }
+.btn-danger:hover { @apply bg-brique text-white; }
+.btn-danger:disabled { @apply opacity-50 cursor-not-allowed; }
 .btn-sm { @apply px-3 py-1.5 text-sm; }
-.card { @apply bg-white rounded-xl shadow-sm p-5; }
+.link { @apply text-bleu underline-offset-4; }
+.link:hover { @apply underline; }
+
+.card { @apply bg-white rounded-xl border border-line p-5; }
+.panel { @apply bg-chaux-2 rounded-xl p-5; }
 .tbl { @apply w-full text-sm text-start; }
-.tbl th { @apply text-start font-semibold text-stone-500 px-3 py-2 border-b border-stone-200 whitespace-nowrap; }
-.tbl td { @apply px-3 py-2 border-b border-stone-100 align-middle; }
-.page { @apply max-w-7xl mx-auto px-4 py-8; }
-.h1 { @apply text-2xl font-bold mb-6; }
+.tbl th { @apply text-start font-medium text-ink-mute px-3 py-2 border-b border-line whitespace-nowrap; }
+.tbl td { @apply px-3 py-2.5 border-b border-chaux-2 align-middle; }
+.page { @apply max-w-6xl mx-auto px-4 py-8 md:py-10; }
+.h1 { @apply text-2xl md:text-3xl font-semibold tracking-tight mb-6; }
+.h2 { @apply text-lg font-semibold mb-3; }
+.price { @apply font-semibold text-ink tabular-nums; }
+.notice-info { @apply rounded-lg px-4 py-3 text-sm bg-bleu-wash text-bleu-deep; }
+.notice-ok { @apply rounded-lg px-4 py-3 text-sm bg-zellige-wash text-zellige; }
+.notice-warn { @apply rounded-lg px-4 py-3 text-sm bg-safran-wash text-ink; }
+.notice-err { @apply rounded-lg px-4 py-3 text-sm bg-brique-wash text-brique; }
+.arch { border-radius: var(--radius-arch); }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+  .card { border: none; padding: 0; }
+}
