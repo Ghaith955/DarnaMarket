@@ -13,5 +13,9 @@ export const routes: Routes = [
     path: 'admin', canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN'] },
     loadChildren: () => import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES),
   },
+  {
+    path: 'manage/orders/:id', canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN', 'FOURNISSEUR'] },
+    loadComponent: () => import('./features/manage/order-ops.component').then(m => m.OrderOpsComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

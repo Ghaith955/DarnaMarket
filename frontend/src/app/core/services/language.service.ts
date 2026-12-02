@@ -5,10 +5,10 @@ import { Lang } from '../models';
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private translate = inject(TranslateService);
-  readonly langs: { code: Lang; label: string }[] = [
-    { code: 'fr', label: 'Français' },
-    { code: 'en', label: 'English' },
-    { code: 'ar', label: 'العربية' },
+  readonly langs: { code: Lang; label: string; short: string }[] = [
+    { code: 'fr', label: 'Français', short: 'Français' },
+    { code: 'en', label: 'English', short: 'English' },
+    { code: 'ar', label: 'العربية', short: 'العربية' },
   ];
   readonly current = signal<Lang>('fr');
 

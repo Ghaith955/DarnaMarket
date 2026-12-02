@@ -1,7 +1,7 @@
 {
   "APP": {
     "NAME": "Darna Market",
-    "TAGLINE": "Everything for your home, in one place"
+    "TAGLINE": "Furniture and decor from Tunisian makers"
   },
   "NAV": {
     "HOME": "Home",
@@ -35,7 +35,12 @@
     "STATUS": "Status",
     "ACTIONS": "Actions",
     "DATE": "Date",
-    "CONFIRM_DELETE": "Confirm deletion?"
+    "CONFIRM_DELETE": "Confirm deletion?",
+    "QUANTITY": "Quantity",
+    "REMOVE": "Remove",
+    "LOADING": "Loading…",
+    "SKIP": "Skip to content",
+    "API_DOWN": "The server is not responding. Check that the API is running, then reload."
   },
   "ROLE": {
     "CLIENT": "Customer",
@@ -46,12 +51,18 @@
     "PENDING": "Pending",
     "APPROVED": "Approved",
     "REJECTED": "Rejected",
-    "CONFIRMED": "Confirmed",
     "SHIPPED": "Shipped",
     "DELIVERED": "Delivered",
     "CANCELLED": "Cancelled",
     "BLOCKED": "Blocked",
-    "ACTIVE": "Active"
+    "ACTIVE": "Active",
+    "TO_CONFIRM": "To confirm",
+    "VALIDATED": "Awaiting payment",
+    "PAID": "Paid",
+    "EXPIRED": "Expired",
+    "PREPARING": "Preparing",
+    "RETURNED": "Returned",
+    "REFUNDED": "Refunded"
   },
   "AUTH": {
     "LOGIN_TITLE": "Log in",
@@ -67,14 +78,45 @@
     "ERR_EXISTS": "An account already exists with this email.",
     "VENDOR_PENDING": "Account created! An administrator must approve your vendor account before you can log in.",
     "DEMO_TITLE": "Demo accounts",
-    "DEMO_HINT": "Fictional accounts to test each role. Click to fill the form."
+    "DEMO_HINT": "Fictitious accounts, shown in development only. Click to fill the form.",
+    "FORGOT": "Forgot password?",
+    "FORGOT_TITLE": "Forgot password",
+    "FORGOT_HELP": "Enter your account email and we will send you a link to choose a new password.",
+    "FORGOT_BTN": "Send link",
+    "FORGOT_SENT": "If an account uses this email, a link valid for 30 minutes has been sent.",
+    "FORGOT_DEV": "Demo version: the email is written to backend/outbox.",
+    "RESET_TITLE": "New password",
+    "RESET_DONE": "Password changed. You can sign in.",
+    "NEW_PASSWORD": "New password",
+    "PASSWORD_RULE": "At least 8 characters, including a letter and a digit.",
+    "ERR_TOO_MANY_ATTEMPTS": "Too many attempts. Try again in a few minutes."
   },
   "HOME": {
-    "HERO_TITLE": "Everything your home needs",
-    "HERO_SUB": "Furniture, sofas, beds, decoration and home equipment from trusted vendors.",
+    "HERO_TITLE": "Furniture made to last, for your home",
+    "HERO_SUB": "Sofas, beds, tables and rugs from workshops in Sfax, Nabeul and Kairouan. Pay on delivery or by card, delivered anywhere in Tunisia.",
     "CTA": "Browse the catalogue",
-    "CATEGORIES": "Our categories",
-    "FEATURED": "Featured products"
+    "CATEGORIES": "Shop by room",
+    "FEATURED": "Worth a look",
+    "CTA_SHIPPING": "Delivery zones and rates",
+    "PROMISE_COD": "Cash on delivery",
+    "PROMISE_ZONES": "Nationwide delivery",
+    "PROMISE_MAKERS": "Tunisian makers",
+    "SEE_ALL": "See all",
+    "ROOM_COUNT": "{{count}} item(s)",
+    "HOW_TITLE": "Ordering, simply",
+    "HOW_SUB": "Pay the way you prefer. Your items are held as soon as you order.",
+    "STEP_1_T": "You order",
+    "STEP_1_D": "Pick a delivery zone: fees and VAT are shown before you confirm.",
+    "STEP_2_T": "We confirm",
+    "STEP_2_D": "Cash on delivery: we call you. Card: pay on the gateway’s secure page.",
+    "STEP_3_T": "We deliver",
+    "STEP_3_D": "Packed, handed to the courier, delivered home. The invoice is in your account.",
+    "MAKER_SFAX_T": "Sfax",
+    "MAKER_SFAX_D": "Sofas, beds and storage built in workshops, solid wood and water-repellent fabrics.",
+    "MAKER_NABEUL_T": "Nabeul",
+    "MAKER_NABEUL_D": "Hand-painted ceramics and pottery, mirrors and decor.",
+    "MAKER_KAIROUAN_T": "Kairouan",
+    "MAKER_KAIROUAN_D": "Rugs woven in natural wool, with patterns passed down through generations."
   },
   "CATALOGUE": {
     "FILTERS": "Filters",
@@ -92,7 +134,8 @@
   "SHOP": {
     "ADD_TO_CART": "Add to cart",
     "OUT_OF_STOCK": "Out of stock",
-    "ADDED": "Added to cart"
+    "ADDED": "Added",
+    "ADD_SHORT": "Add"
   },
   "PRODUCT": {
     "REVIEWS": "reviews",
@@ -102,13 +145,25 @@
     "LEAVE_REVIEW": "Leave a review",
     "SUBMIT_REVIEW": "Submit review",
     "REVIEW_RULE": "You can review this product once it has been delivered.",
-    "NOT_FOUND": "Product not found."
+    "NOT_FOUND": "Product not found.",
+    "TTC": "Incl. {{rate}} % VAT",
+    "SKU": "Ref.",
+    "RATING": "Rating",
+    "COMMENT": "Your comment",
+    "LAST_ONE": "Last one",
+    "BADGE_LEFT": "Only {{count}} left"
   },
   "CART": {
     "EMPTY": "Your cart is empty.",
-    "CHECKOUT": "Checkout",
+    "CHECKOUT": "Check out",
     "LOGIN_TO_ORDER": "Log in to order",
-    "CLEAR": "Clear cart"
+    "CLEAR": "Clear cart",
+    "VIEW": "view cart",
+    "SUBTOTAL": "Subtotal",
+    "SHIPPING_NEXT": "Delivery and VAT are detailed at the next step.",
+    "MAX_REACHED": "Maximum available: {{count}}",
+    "LESS": "Remove one",
+    "MORE": "Add one"
   },
   "CHECKOUT": {
     "TITLE": "Checkout",
@@ -116,10 +171,28 @@
     "FULL_NAME": "Full name",
     "PAYMENT": "Payment method",
     "COD": "Cash on delivery",
-    "CARD": "Credit card (simulation)",
+    "CARD": "Bank card",
     "PLACE": "Place order",
     "SUMMARY": "Summary",
-    "ERR_STOCK": "Not enough stock"
+    "ERR_STOCK": "Not enough stock",
+    "ZONE": "Delivery zone",
+    "FREE_FROM": "Free delivery from {{amount}} of items.",
+    "COD_HELP": "Pay cash to the courier. We call you first to confirm the address.",
+    "COD_NO_ZONE": "Not available in this zone: pay by card.",
+    "COD_MAX": "Limited to {{amount}} per order: pay by card.",
+    "CARD_HELP": "Pay on the gateway’s secure page (simulated). Items are held for you for {{minutes}} minutes.",
+    "GATEWAY_DOWN": "Card payment is temporarily unavailable. Your cart is kept: you can pay on delivery instead.",
+    "DELIVERY": "Delivery",
+    "FREE": "Free",
+    "TOTAL_TTC": "Total incl. VAT",
+    "PLACING": "Placing…",
+    "PLACE_COD": "Place order",
+    "PLACE_CARD": "Place order and pay",
+    "ERR_FORM": "Check the fields: phone (at least 8 digits) and a 4-digit postcode.",
+    "CGV_NOTE": "By ordering you accept the",
+    "ERR_PHONE": "At least 8 digits, e.g. +216 98 123 456.",
+    "ERR_ZIP": "4 digits, e.g. 1000.",
+    "ERR_REQUIRED": "Required."
   },
   "ORDERS": {
     "TITLE": "My orders",
@@ -127,7 +200,10 @@
   },
   "PROFILE": {
     "TITLE": "My profile",
-    "SAVED": "Profile updated"
+    "SAVED": "Saved",
+    "PASSWORD": "Password",
+    "CURRENT_PASSWORD": "Current password",
+    "CHANGE_PASSWORD": "Change password"
   },
   "VENDOR": {
     "DASHBOARD": "Vendor dashboard",
@@ -149,15 +225,20 @@
     "FIELD_DESCRIPTION": "Description",
     "IMAGES": "Product images",
     "ERR_FORM": "Fill in the titles (FR/EN/AR), the category, a price and at least one image.",
-    "REVIEW_NOTICE": "The product will be published once an administrator approves it."
+    "REVIEW_NOTICE": "The product goes live after admin approval, including after each edit.",
+    "SUBTOTAL": "Your items",
+    "REQUIRED": "required",
+    "SKU_AUTO": "Generated if empty",
+    "ADD_IMAGES": "Add images",
+    "IMAGES_HINT": "JPEG, PNG or WebP. Images are resized automatically."
   },
   "ADMIN": {
-    "DASHBOARD": "Admin dashboard",
+    "DASHBOARD": "Dashboard",
     "VENDORS": "Vendors",
-    "PRODUCTS": "Product moderation",
-    "USERS": "Users",
+    "PRODUCTS": "Products",
+    "USERS": "Customers",
     "CATEGORIES": "Categories",
-    "STAT_REVENUE": "Revenue",
+    "STAT_REVENUE": "Collected (net of refunds)",
     "STAT_ORDERS": "Orders",
     "STAT_CLIENTS": "Customers",
     "STAT_VENDORS": "Vendors",
@@ -165,11 +246,9 @@
     "STAT_PENDING_PRODUCTS": "Products to review",
     "STAT_PENDING_VENDORS": "Vendors to approve",
     "RECENT_ORDERS": "Recent orders",
-    "RESET_DEMO": "Reset demo data",
-    "RESET_CONFIRM": "Reset all demo data?",
     "APPROVE": "Approve",
     "REJECT": "Reject",
-    "REJECT_REASON": "Rejection reason (optional):",
+    "REJECT_REASON": "Reason for rejection (sent to the vendor):",
     "BLOCK": "Block",
     "UNBLOCK": "Unblock",
     "ROLE": "Role",
@@ -179,6 +258,181 @@
     "PARENT": "Parent category",
     "MAIN_CATEGORY": "Main category",
     "ERR_SLUG": "This category already exists.",
-    "ERR_CATEGORY_USED": "Cannot delete: it has subcategories or products."
+    "ERR_CATEGORY_USED": "Cannot delete: it has subcategories or products.",
+    "ORDERS": "Orders",
+    "PAYMENTS": "Payments",
+    "INVOICES": "Invoices",
+    "IMPORT": "CSV import",
+    "STAT_TO_CONFIRM": "Orders to confirm",
+    "RESERVED": "reserved"
+  },
+  "PAY": {
+    "CASH_ON_DELIVERY": "Cash on delivery",
+    "CARD": "Bank card"
+  },
+  "PAYSTATUS": {
+    "TO_COLLECT": "To collect on delivery",
+    "PENDING": "Payment pending",
+    "FAILED": "Last payment declined",
+    "PAID": "Paid",
+    "REFUND_PENDING": "Refund in progress",
+    "REFUNDED": "Refunded",
+    "PARTIALLY_REFUNDED": "Partly refunded"
+  },
+  "ZONE": {
+    "GRAND_TUNIS": "Greater Tunis",
+    "NORD_SAHEL": "North & Sahel",
+    "CENTRE_SUD": "Centre & South",
+    "ILES": "Islands"
+  },
+  "ORDER": {
+    "PLACED_COD": "Order {{number}} placed. Our team will call you to confirm it.",
+    "PLACED_CARD": "Order {{number}} placed.",
+    "AWAITING_PAYMENT": "Items held while we wait for your payment. Time left:",
+    "LAST_DECLINED": "The last payment was declined. You can try again.",
+    "PAY_NOW": "Pay now",
+    "TO_CONFIRM_HELP": "We will call you to confirm address and phone before packing.",
+    "EXPIRED_HELP": "The payment window has passed and the items were released. Order again if you wish.",
+    "ITEMS": "Items",
+    "HISTORY": "Tracking",
+    "DOCUMENTS": "Invoices and credit notes",
+    "CANCEL": "Cancel order",
+    "REFUNDED_AMOUNT": "Refunded:",
+    "RETURNED_QTY": "{{count}} returned"
+  },
+  "PAYRETURN": {
+    "PAID_TITLE": "Payment confirmed",
+    "PAID_TEXT": "Order {{number}} for {{amount}} is paid. The invoice is in the order tracking.",
+    "CHECKING_TITLE": "Checking your payment",
+    "CHECKING_TEXT": "Waiting for the payment gateway to confirm. This page updates by itself.",
+    "DECLINED": "The payment was declined. You can retry from the order while the items are held.",
+    "SLOW": "Confirmation is taking a while. Nothing is lost: the order updates as soon as the gateway replies.",
+    "SEE_ORDER": "View order"
+  },
+  "INVOICE": {
+    "INVOICE": "Invoice",
+    "CREDIT_NOTE": "Credit note",
+    "PRINT": "Print",
+    "ORDER": "Order",
+    "BILLED_TO": "Billed to",
+    "REASON": "Reason",
+    "DESIGNATION": "Item",
+    "UNIT_TTC": "Unit incl. VAT",
+    "VAT": "VAT",
+    "HT": "Excl. VAT",
+    "TTC": "Incl. VAT",
+    "RATE": "Rate",
+    "TOTAL_HT": "Total excl. VAT",
+    "TOTAL_VAT": "Total VAT",
+    "TOTAL_TTC": "Total incl. VAT"
+  },
+  "LEGAL": {
+    "BANNER": "Teaching project — no real payment, no real delivery.",
+    "PEDAGOGIC": "Teaching project (M1 Cybernetics): simulated payment, fictitious data.",
+    "CGV": "Terms of sale",
+    "MENTIONS": "Legal notice",
+    "PRIVACY": "Privacy",
+    "SHIPPING": "Delivery",
+    "CONTACT": "Contact"
+  },
+  "CONTACT": {
+    "SERVICE": "Customer service",
+    "HOURS": "Monday to Saturday, 9 am – 6 pm",
+    "ADDRESS": "Address"
+  },
+  "OPS": {
+    "BACK": "Back to orders",
+    "RISK": "To check",
+    "NEXT_STEP": "Next step",
+    "CALL_HELP": "Call the customer to confirm address and phone. Unanswered calls: {{done}} / {{max}} (auto-cancel on the last).",
+    "CALL_NOTE": "Call note (optional)",
+    "CALL_CONFIRMED": "Reached: confirm",
+    "CALL_UNREACHABLE": "No answer",
+    "CALL_CANCELLED": "Customer cancels",
+    "WAIT_PAYMENT": "Waiting for gateway confirmation. Deadline",
+    "PREPARE": "Start packing",
+    "PREPARE_HELP": "Check items and quantities, then hand the parcel to the courier.",
+    "SHIP": "Handed to courier",
+    "COLLECTED": "Amount collected",
+    "DUE": "Due:",
+    "DELIVER": "Mark delivered",
+    "REFUSED_HELP": "Customer absent or parcel refused?",
+    "REFUSED": "Parcel returned",
+    "RETURN_HELP": "Item return: choose the returned quantities. A credit note and refund are created.",
+    "INTACT": "Items intact (back to stock)",
+    "REASON": "Return reason",
+    "DO_RETURN": "Record return",
+    "DONE": "Order delivered.",
+    "CLOSED": "Order closed: no action possible.",
+    "CANCEL_HELP": "Cancelling releases the reserved stock.",
+    "CANCEL_REFUND": "Cancelling refunds the customer, issues a credit note and restocks.",
+    "CALLS": "Confirmation calls",
+    "DISCREPANCY": "Cash discrepancy",
+    "MIXED": "This order also contains other vendors’ items, so the admin team handles it. You only see your own lines here."
+  },
+  "CALL": {
+    "CONFIRMED": "Confirmed",
+    "UNREACHABLE": "No answer",
+    "CANCELLED": "Cancelled by customer"
+  },
+  "RISK": {
+    "NEW_CUSTOMER": "new customer",
+    "HIGH_AMOUNT": "high amount",
+    "INCOMPLETE_ADDRESS": "incomplete address",
+    "REPEATED_ORDERS": "repeated orders"
+  },
+  "PAYADMIN": {
+    "GATEWAY": "Payment gateway",
+    "GATEWAY_HELP": "Simulated “Darna Pay” gateway (level A). Switching it off tests the fallback to cash on delivery.",
+    "UP": "Online",
+    "DOWN": "Offline",
+    "BREAK": "Simulate an outage",
+    "RESTORE": "Bring back online",
+    "RECON": "Reconciliation",
+    "RECON_HELP": "Asks the gateway about unpaid card orders, applies payments whose notification was lost, expires overdue holds and retries pending refunds. Also runs every 5 minutes.",
+    "RECON_RUN": "Run now",
+    "RECON_RESULT": "{{checked}} order(s) checked, {{recovered}} payment(s) recovered, {{expired}} expired, {{refunds}} refund(s) retried.",
+    "CASH": "Daily cash report",
+    "NO_CASH": "No cash collected that day.",
+    "LOG": "Payment notification log",
+    "LOG_HELP": "Every notification received and the decision taken. No card number or secret is stored.",
+    "ORDER": "Order",
+    "EVENT": "Event",
+    "AMOUNT": "Amount",
+    "OUTCOME": "Decision",
+    "DETAIL": "Detail",
+    "DUE": "Due"
+  },
+  "OUTCOME": {
+    "ACCEPTED": "Accepted",
+    "DECLINED_RECORDED": "Decline recorded",
+    "DUPLICATE": "Duplicate ignored",
+    "REJECTED_SIGNATURE": "Invalid signature",
+    "REJECTED_AMOUNT": "Amount mismatch",
+    "REJECTED_UNKNOWN_ORDER": "Unknown order",
+    "REJECTED_PAYLOAD": "Unreadable message",
+    "IGNORED_STATUS": "Ignored (status)",
+    "LATE_REACTIVATED": "Late: reactivated",
+    "LATE_REFUNDED": "Late: refunded",
+    "RECONCILED": "Recovered by reconciliation"
+  },
+  "IMPORT": {
+    "HELP": "Import the client’s catalogue. Run a dry run first: nothing is saved and the report lists created, updated and rejected rows. Then import for real.",
+    "CHOOSE": "Choose a CSV file",
+    "TEMPLATE": "Download a template",
+    "DRY": "Dry run",
+    "RUN": "Import",
+    "REPORT_DRY": "Dry-run report (nothing saved)",
+    "REPORT": "Import report",
+    "LINES": "Rows read",
+    "CREATED": "Created",
+    "UPDATED": "Updated",
+    "REJECTED": "Rejected",
+    "TOTAL_STOCK": "Total stock imported",
+    "TOTAL_VALUE": "Stock value",
+    "LINE": "Row",
+    "REASON": "Reason",
+    "COLUMNS": "Expected columns",
+    "KEY": "The “sku” column is the unique key: a known reference is updated, never duplicated. Separator “;” or “,”, UTF-8 encoding."
   }
 }
