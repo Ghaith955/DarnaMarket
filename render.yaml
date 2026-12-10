@@ -1,4 +1,5 @@
 services:
+  # Site Angular (fichiers statiques), servi sous /boutique/
   - type: web
     name: darna-market
     runtime: static
@@ -12,3 +13,34 @@ services:
       - type: rewrite
         source: /boutique/*
         destination: /boutique/index.html
+
+  # API Express (commandes, paiement simulé, factures)
+  - type: web
+    name: darna-market-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Sans MONGO_URI, l'API utilise une base en mémoire avec les données de démonstration.
+      # Pour garder les données, ajouter MONGO_URI (MongoDB Atlas) dans Render → Environment.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: FRONTEND_URL
+        value: https://darna-market.onrender.com/boutique
+      - key: PUBLIC_API_URL
+        value: https://darna-market-api.onrender.com/api
+      - key: CARD_EXPIRY_MINUTES
+        value: "15"
+      - key: COD_MAX_TND
+        value: "3000"
+      - key: COD_CALLS_BEFORE_CANCEL
+        value: "3"

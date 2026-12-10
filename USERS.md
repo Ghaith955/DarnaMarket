@@ -16,3 +16,8 @@ Pour tester :
 - **Admin** : valider Sami Jlassi (Fournisseurs), valider/rejeter le produit « Étagère murale » (Produits), bloquer/débloquer un client.
 - **Fournisseur** : ajouter un produit avec plusieurs images, ajuster le stock, changer le statut d'une commande.
 - **Client** : parcourir, filtrer, ajouter au panier, commander, laisser un avis sur un produit livré.
+
+Paiement par carte (passerelle **simulée**, aucun argent réel) :
+- `4242 4242 4242 4242` → acceptée · `4000 0000 0000 0002` → refusée (date future quelconque, CVC 3 chiffres).
+
+Mots de passe oubliés : le lien de réinitialisation est écrit dans `backend/outbox/` (e-mail simulé).

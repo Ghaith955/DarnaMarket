@@ -1,49 +1,48 @@
-import { Component, computed, inject } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DataService } from '../../core/services/data.service';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ApiService } from '../../core/services/api.service';
+import { Order } from '../../core/models';
+import { TndPipe } from '../../shared/tnd.pipe';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
+import { AdminNavComponent } from './admin-nav.component';
+
+interface Stats { clients: number; vendors: number; pendingVendors: number; products: number; pendingProducts: number; orders: number; toConfirm: number; revenue: number; statuses: Record<string, number> }
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, DatePipe, DecimalPipe, TranslatePipe, StatusBadgeComponent],
+  imports: [RouterLink, DatePipe, TranslatePipe, TndPipe, StatusBadgeComponent, AdminNavComponent],
   template: `
   <div class="page">
-    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
-      <h1 class="text-2xl font-bold">{{ 'ADMIN.DASHBOARD' | translate }}</h1>
-      <button class="btn-outline btn-sm" (click)="reset()">{{ 'ADMIN.RESET_DEMO' | translate }}</button>
-    </div>
+    <h1 class="h1">{{ 'NAV.ADMIN_SPACE' | translate }}</h1>
+    <app-admin-nav />
+    @if (s(); as s) {
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line rounded-xl overflow-hidden mb-10">
+        <div class="bg-white p-5"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_REVENUE' | translate }}</div><div class="text-2xl font-semibold tabular-nums mt-1">{{ s.revenue | tnd }}</div></div>
+        <a routerLink="/admin/orders" [queryParams]="{ status: 'TO_CONFIRM' }" class="bg-white p-5 hover:bg-chaux"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_TO_CONFIRM' | translate }}</div><div class="text-2xl font-semibold mt-1" [class.text-safran]="s.toConfirm">{{ s.toConfirm }}</div></a>
+        <a routerLink="/admin/products" class="bg-white p-5 hover:bg-chaux"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_PENDING_PRODUCTS' | translate }}</div><div class="text-2xl font-semibold mt-1" [class.text-safran]="s.pendingProducts">{{ s.pendingProducts }}</div></a>
+        <a routerLink="/admin/vendors" class="bg-white p-5 hover:bg-chaux"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_PENDING_VENDORS' | translate }}</div><div class="text-2xl font-semibold mt-1" [class.text-safran]="s.pendingVendors">{{ s.pendingVendors }}</div></a>
+        <div class="bg-white p-5"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_ORDERS' | translate }}</div><div class="text-2xl font-semibold mt-1">{{ s.orders }}</div></div>
+        <div class="bg-white p-5"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_CLIENTS' | translate }}</div><div class="text-2xl font-semibold mt-1">{{ s.clients }}</div></div>
+        <div class="bg-white p-5"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_VENDORS' | translate }}</div><div class="text-2xl font-semibold mt-1">{{ s.vendors }}</div></div>
+        <div class="bg-white p-5"><div class="text-sm text-ink-mute">{{ 'ADMIN.STAT_PRODUCTS' | translate }}</div><div class="text-2xl font-semibold mt-1">{{ s.products }}</div></div>
+      </div>
+    }
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="card"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_REVENUE' | translate }}</div><div class="text-2xl font-bold text-amber-700">{{ s().revenue | number: '1.0-0' }} DT</div></div>
-      <div class="card"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_ORDERS' | translate }}</div><div class="text-2xl font-bold">{{ s().orders }}</div></div>
-      <div class="card"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_CLIENTS' | translate }}</div><div class="text-2xl font-bold">{{ s().clients }}</div></div>
-      <div class="card"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_VENDORS' | translate }}</div><div class="text-2xl font-bold">{{ s().vendors }}</div></div>
-      <div class="card"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_PRODUCTS' | translate }}</div><div class="text-2xl font-bold">{{ s().products }}</div></div>
-      <a routerLink="/admin/products" class="card hover:shadow-md"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_PENDING_PRODUCTS' | translate }}</div><div class="text-2xl font-bold text-yellow-700">{{ s().pendingProducts }}</div></a>
-      <a routerLink="/admin/vendors" class="card hover:shadow-md"><div class="text-sm text-stone-500">{{ 'ADMIN.STAT_PENDING_VENDORS' | translate }}</div><div class="text-2xl font-bold text-yellow-700">{{ s().pendingVendors }}</div></a>
-    </div>
-
-    <div class="flex flex-wrap gap-2 mb-8">
-      <a routerLink="/admin/vendors" class="btn-outline">{{ 'ADMIN.VENDORS' | translate }}</a>
-      <a routerLink="/admin/products" class="btn-outline">{{ 'ADMIN.PRODUCTS' | translate }}</a>
-      <a routerLink="/admin/users" class="btn-outline">{{ 'ADMIN.USERS' | translate }}</a>
-      <a routerLink="/admin/categories" class="btn-outline">{{ 'ADMIN.CATEGORIES' | translate }}</a>
-    </div>
-
-    <h2 class="text-lg font-semibold mb-3">{{ 'ADMIN.RECENT_ORDERS' | translate }}</h2>
-    <div class="card overflow-x-auto">
+    <h2 class="h2">{{ 'ADMIN.RECENT_ORDERS' | translate }}</h2>
+    <div class="card p-0 overflow-x-auto">
       <table class="tbl">
-        <thead><tr><th>#</th><th>{{ 'COMMON.DATE' | translate }}</th><th>{{ 'VENDOR.CUSTOMER' | translate }}</th><th>{{ 'COMMON.TOTAL' | translate }}</th><th>{{ 'COMMON.STATUS' | translate }}</th></tr></thead>
+        <thead><tr><th>N°</th><th>{{ 'COMMON.DATE' | translate }}</th><th>{{ 'VENDOR.CUSTOMER' | translate }}</th><th>{{ 'CHECKOUT.PAYMENT' | translate }}</th><th>{{ 'COMMON.TOTAL' | translate }}</th><th>{{ 'COMMON.STATUS' | translate }}</th></tr></thead>
         <tbody>
           @for (o of recent(); track o._id) {
             <tr>
-              <td>{{ o._id.replace('o_', '') }}</td>
-              <td>{{ o.createdAt | date: 'dd/MM/yyyy' }}</td>
+              <td><a [routerLink]="['/manage/orders', o._id]" class="link font-medium">{{ o.number }}</a></td>
+              <td class="whitespace-nowrap">{{ o.createdAt | date: 'dd/MM HH:mm' }}</td>
               <td>{{ o.shipping.fullName }}</td>
-              <td>{{ o.total | number: '1.0-2' }} DT</td>
+              <td class="text-ink-soft">{{ ('PAY.' + o.paymentMethod) | translate }}</td>
+              <td class="tabular-nums whitespace-nowrap">{{ o.total | tnd }}</td>
               <td><app-status-badge [status]="o.status" /></td>
             </tr>
           }
@@ -52,10 +51,12 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
     </div>
   </div>`,
 })
-export class AdminDashboardComponent {
-  data = inject(DataService);
-  private tr = inject(TranslateService);
-  s = computed(() => { this.data.users(); this.data.products(); this.data.orders(); return this.data.stats(); });
-  recent = computed(() => [...this.data.orders()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 8));
-  reset() { if (confirm(this.tr.instant('ADMIN.RESET_CONFIRM'))) this.data.resetDemo(); }
+export class AdminDashboardComponent implements OnInit {
+  private api = inject(ApiService);
+  s = signal<Stats | null>(null);
+  recent = signal<Order[]>([]);
+  async ngOnInit() {
+    const [s, o] = await Promise.all([this.api.get<Stats>('/admin/stats'), this.api.get<Order[]>('/admin/orders')]);
+    this.s.set(s); this.recent.set(o.slice(0, 8));
+  }
 }

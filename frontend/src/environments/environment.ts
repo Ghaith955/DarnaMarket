@@ -1,5 +1,6 @@
 export const environment = {
-  // true = données de démonstration en local (aucun backend requis)
-  useMock: true,
+  production: false,
   apiUrl: 'http://localhost:5000/api',
+  /** Affiche les comptes de démonstration sur la page de connexion (jamais en ligne). */
+  showDemoAccounts: true,
 };

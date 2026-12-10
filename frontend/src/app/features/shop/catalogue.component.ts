@@ -11,15 +11,15 @@ import { LocalizedPipe } from '../../shared/localized.pipe';
   standalone: true,
   imports: [FormsModule, TranslatePipe, LocalizedPipe, ProductCardComponent],
   template: `
-  <div class="page grid lg:grid-cols-[16rem_1fr] gap-8">
-    <aside class="card h-fit space-y-4">
+  <div class="page grid lg:grid-cols-[15rem_1fr] gap-8">
+    <aside class="panel h-fit space-y-4 lg:sticky lg:top-24">
       <h2 class="font-semibold">{{ 'CATALOGUE.FILTERS' | translate }}</h2>
       <div>
-        <label class="block text-sm mb-1">{{ 'COMMON.SEARCH' | translate }}</label>
+        <label class="label">{{ 'COMMON.SEARCH' | translate }}</label>
         <input class="input" [(ngModel)]="q">
       </div>
       <div>
-        <label class="block text-sm mb-1">{{ 'CATALOGUE.CATEGORY' | translate }}</label>
+        <label class="label">{{ 'CATALOGUE.CATEGORY' | translate }}</label>
         <select class="input" [(ngModel)]="cat">
           <option value="">{{ 'COMMON.ALL' | translate }}</option>
           @for (o of categoryOptions(); track o.cat._id) {
@@ -28,7 +28,7 @@ import { LocalizedPipe } from '../../shared/localized.pipe';
         </select>
       </div>
       <div>
-        <label class="block text-sm mb-1">{{ 'CATALOGUE.BRAND' | translate }}</label>
+        <label class="label">{{ 'CATALOGUE.BRAND' | translate }}</label>
         <select class="input" [(ngModel)]="brand">
           <option value="">{{ 'COMMON.ALL' | translate }}</option>
           @for (b of brands(); track b) { <option [value]="b">{{ b }}</option> }
@@ -36,11 +36,11 @@ import { LocalizedPipe } from '../../shared/localized.pipe';
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="block text-sm mb-1">{{ 'CATALOGUE.MIN_PRICE' | translate }}</label>
+          <label class="label">{{ 'CATALOGUE.MIN_PRICE' | translate }}</label>
           <input class="input" type="number" min="0" [(ngModel)]="min">
         </div>
         <div>
-          <label class="block text-sm mb-1">{{ 'CATALOGUE.MAX_PRICE' | translate }}</label>
+          <label class="label">{{ 'CATALOGUE.MAX_PRICE' | translate }}</label>
           <input class="input" type="number" min="0" [(ngModel)]="max">
         </div>
       </div>
@@ -49,8 +49,8 @@ import { LocalizedPipe } from '../../shared/localized.pipe';
 
     <section>
       <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <h1 class="text-xl font-bold">{{ 'NAV.CATALOGUE' | translate }}
-          <span class="text-sm font-normal text-stone-500">({{ list().length }})</span></h1>
+        <h1 class="text-2xl font-semibold tracking-tight">{{ 'NAV.CATALOGUE' | translate }}
+          <span class="text-sm font-normal text-ink-mute">({{ list().length }})</span></h1>
         <select class="input w-auto" [(ngModel)]="sort">
           <option value="new">{{ 'CATALOGUE.SORT_NEW' | translate }}</option>
           <option value="priceAsc">{{ 'CATALOGUE.SORT_PRICE_ASC' | translate }}</option>
@@ -59,11 +59,11 @@ import { LocalizedPipe } from '../../shared/localized.pipe';
         </select>
       </div>
       @if (list().length) {
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="grid grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
           @for (p of list(); track p._id) { <app-product-card [p]="p" /> }
         </div>
       } @else {
-        <p class="card text-center text-stone-500">{{ 'CATALOGUE.EMPTY' | translate }}</p>
+        <p class="panel text-center text-ink-mute">{{ 'CATALOGUE.EMPTY' | translate }}</p>
       }
     </section>
   </div>`,

@@ -1,17 +1,23 @@
-export const STATUS_CLASSES: Record<string, string> = {
-  PENDING: 'bg-yellow-100 text-yellow-800',
-  APPROVED: 'bg-green-100 text-green-800',
-  REJECTED: 'bg-red-100 text-red-800',
-  CONFIRMED: 'bg-blue-100 text-blue-800',
-  SHIPPED: 'bg-indigo-100 text-indigo-800',
-  DELIVERED: 'bg-green-100 text-green-800',
-  CANCELLED: 'bg-red-100 text-red-800',
-  BLOCKED: 'bg-red-100 text-red-800',
-  ACTIVE: 'bg-green-100 text-green-800',
+/** Couleur des pastilles de statut : bleu = en cours, vert = terminé avec succès, rouge = arrêté, ocre = attend quelqu'un. */
+export const STATUS_TONE: Record<string, 'wait' | 'progress' | 'done' | 'stop' | 'neutral'> = {
+  PENDING: 'wait', APPROVED: 'done', REJECTED: 'stop', BLOCKED: 'stop', ACTIVE: 'done',
+  TO_CONFIRM: 'wait', VALIDATED: 'wait', PAID: 'progress', PREPARING: 'progress', SHIPPED: 'progress',
+  DELIVERED: 'done', EXPIRED: 'neutral', CANCELLED: 'stop', RETURNED: 'neutral', REFUNDED: 'neutral',
 };
 
-/** Lit une image et la réduit (max 800px) pour tenir dans le localStorage en mode démo. */
-export function readImage(file: File, maxSize = 800): Promise<string> {
+/** Comptes fictifs affichés sur la page de connexion en développement uniquement. */
+export const DEMO_ACCOUNTS = [
+  { role: 'ADMIN', name: 'Sana Khelifi', email: 'admin@darnamarket.tn', password: 'Admin@2026' },
+  { role: 'FOURNISSEUR', name: 'Karim Ben Salah', email: 'karim.bensalah@darnamarket.tn', password: 'Karim@2026' },
+  { role: 'CLIENT', name: 'Amina Trabelsi', email: 'amina.trabelsi@darnamarket.tn', password: 'Amina@2026' },
+  { role: 'CLIENT', name: 'Youssef Mejri', email: 'youssef.mejri@darnamarket.tn', password: 'Youssef@2026' },
+] as const;
+
+/** Clé d'idempotence d'une tentative de commande (un double clic renvoie la même commande). */
+export const newKey = () => (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, '');
+
+/** Lit une image et la réduit (max 1000 px, JPEG) avant envoi à l'API. */
+export function readImage(file: File, maxSize = 1000): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(reader.error);
@@ -24,7 +30,7 @@ export function readImage(file: File, maxSize = 800): Promise<string> {
         canvas.width = Math.round(img.width * ratio);
         canvas.height = Math.round(img.height * ratio);
         canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.75));
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
       };
       img.src = reader.result as string;
     };
