@@ -10,7 +10,8 @@ const num = (name: string, def: number) => (process.env[name] ? Number(process.e
 
 export const env = {
   port: num('PORT', 5000),
-  mongoUri: required('MONGO_URI'),
+  /** Vide : base MongoDB intégrée en mémoire, remplie avec les données de démonstration (voir config/db.ts). */
+  mongoUri: process.env.MONGO_URI || '',
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:4200',

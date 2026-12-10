@@ -23,16 +23,17 @@ export class DataService {
 
   constructor() { this.loadCatalog(); }
 
-  async loadCatalog() {
+  /** L'hébergement gratuit endort l'API : on réessaie toutes les 5 s pendant ~2 minutes le temps qu'elle se réveille. */
+  async loadCatalog(attempt = 0): Promise<void> {
     try {
       const [cats, prods] = await Promise.all([this.api.get<Category[]>('/categories'), this.api.get<Product[]>('/products')]);
       this.categories.set(cats);
       this.approved.set(prods);
       this.loadError.set(false);
+      this.loaded.set(true);
     } catch {
       this.loadError.set(true);
-    } finally {
-      this.loaded.set(true);
+      if (attempt < 24) { setTimeout(() => this.loadCatalog(attempt + 1), 5000); } else { this.loaded.set(true); }
     }
   }
 

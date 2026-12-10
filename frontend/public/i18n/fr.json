@@ -40,7 +40,7 @@
     "REMOVE": "Retirer",
     "LOADING": "Chargement…",
     "SKIP": "Aller au contenu",
-    "API_DOWN": "Le serveur ne répond pas. Vérifiez que l’API est démarrée, puis rechargez la page."
+    "API_DOWN": "Démarrage du serveur en cours (hébergement gratuit : jusqu’à une minute). La page se mettra à jour toute seule."
   },
   "ROLE": {
     "CLIENT": "Client",

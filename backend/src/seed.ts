@@ -79,8 +79,8 @@ const products: P[] = [
   ['DEC-VAS-001', 'vase-nabeul', l('Vase en céramique de Nabeul', 'Nabeul ceramic vase', 'مزهرية خزف نابل'), l('Pièce artisanale peinte à la main.', 'Hand-painted artisan piece.', 'قطعة حرفية مرسومة يدويًا.'), 65, 'Nabeul Art', 'decoration', 'v2', 10, 'REJECTED', 'Photos de qualité insuffisante'],
 ];
 
-(async () => {
-  await connectDb();
+/** Vide puis remplit la base déjà connectée (ne se connecte ni ne se déconnecte). */
+export async function seedDemo() {
   console.log('Réinitialisation de la base de démonstration…');
   await mongoose.connection.dropDatabase();
   await Promise.all(mongoose.modelNames().map(n => mongoose.model(n).syncIndexes()));
@@ -111,6 +111,13 @@ const products: P[] = [
   // Une commande COD à confirmer pour Youssef.
   await orders.placeOrder(U.c2, { items: [{ productId: PR['CHB-LIT-001'], quantity: 1 }], shipping: { fullName: 'Youssef Mejri', phone: '+216 20 884 719', street: '7 Rue Ibn Khaldoun', city: 'Bizerte', zip: '7000', zone: 'NORD_SAHEL' }, paymentMethod: 'CASH_ON_DELIVERY' }, 'seed-youssef-1');
   console.log('✔ 2 commandes de démonstration (1 livrée avec facture, 1 à confirmer)');
+}
 
-  await mongoose.disconnect();
-})().catch(e => { console.error(e); process.exit(1); });
+// « npm run seed » : se connecte, remplit, se déconnecte. Rien ne s'exécute quand le fichier est importé.
+if (require.main === module) {
+  (async () => {
+    await connectDb();
+    await seedDemo();
+    await mongoose.disconnect();
+  })().catch(e => { console.error(e); process.exit(1); });
+}

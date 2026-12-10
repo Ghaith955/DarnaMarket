@@ -40,7 +40,7 @@
     "REMOVE": "Remove",
     "LOADING": "Loading…",
     "SKIP": "Skip to content",
-    "API_DOWN": "The server is not responding. Check that the API is running, then reload."
+    "API_DOWN": "The server is starting (free hosting: up to a minute). The page will update by itself."
   },
   "ROLE": {
     "CLIENT": "Customer",

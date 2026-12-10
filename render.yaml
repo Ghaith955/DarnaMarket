@@ -26,8 +26,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: MONGO_URI
-        sync: false            # à saisir dans Render : chaîne de connexion MongoDB Atlas
+      # Sans MONGO_URI, l'API utilise une base en mémoire avec les données de démonstration.
+      # Pour garder les données, ajouter MONGO_URI (MongoDB Atlas) dans Render → Environment.
       - key: JWT_SECRET
         generateValue: true
       - key: PAYMENT_WEBHOOK_SECRET
