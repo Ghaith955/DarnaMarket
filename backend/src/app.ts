@@ -19,7 +19,8 @@ export const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(helmet());
-app.use(cors({ origin: env.frontendUrl, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'] }));
+// FRONTEND_URL peut contenir un chemin (/boutique) : CORS ne compare que l'origine.
+app.use(cors({ origin: new URL(env.frontendUrl).origin, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'] }));
 // Le corps brut est gardé pour vérifier la signature des notifications de paiement.
 app.use(express.json({ limit: '5mb', verify: (req, _res, buf) => { (req as Request & { rawBody?: Buffer }).rawBody = buf; } }));
 // Journal HTTP sans corps de requête (aucune carte, aucun mot de passe).
