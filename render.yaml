@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: darna-market
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npx ng build --base-href /boutique/ && rm -rf dist/site && mkdir -p dist/site && cp -r dist/frontend/browser dist/site/boutique
+    staticPublishPath: dist/site
+    routes:
+      - type: redirect
+        source: /
+        destination: /boutique/
+      - type: rewrite
+        source: /boutique/*
+        destination: /boutique/index.html

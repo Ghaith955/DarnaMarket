@@ -4,6 +4,8 @@ import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   { path: '', loadChildren: () => import('./features/shop/shop.routes').then(m => m.SHOP_ROUTES) },
+  { path: 'login', redirectTo: 'auth/login' },
+  { path: 'register', redirectTo: 'auth/register' },
   { path: 'auth', loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES) },
   {
     path: 'vendor', canActivate: [authGuard, roleGuard], data: { roles: ['FOURNISSEUR'] },
