@@ -1,18 +1,15 @@
 services:
-  # Site Angular (fichiers statiques), servi sous /boutique/
+  # Site Angular (fichiers statiques), servi à la racine ; toutes les routes renvoient index.html
   - type: web
     name: darna-market
     runtime: static
     rootDir: frontend
-    buildCommand: npm ci && npx ng build --base-href /boutique/ && rm -rf dist/site && mkdir -p dist/site && cp -r dist/frontend/browser dist/site/boutique
-    staticPublishPath: dist/site
+    buildCommand: npm ci && npx ng build
+    staticPublishPath: dist/frontend/browser
     routes:
-      - type: redirect
-        source: /
-        destination: /boutique/
       - type: rewrite
-        source: /boutique/*
-        destination: /boutique/index.html
+        source: /*
+        destination: /index.html
 
   # API Express (commandes, paiement simulé, factures)
   - type: web
@@ -35,7 +32,7 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1d
       - key: FRONTEND_URL
-        value: https://darna-market.onrender.com/boutique
+        value: https://darna-market.onrender.com
       - key: PUBLIC_API_URL
         value: https://darna-market-api.onrender.com/api
       - key: CARD_EXPIRY_MINUTES
